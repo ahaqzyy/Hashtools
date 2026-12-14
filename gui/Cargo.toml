@@ -1,0 +1,22 @@
+[package]
+name = "hashtools-gui"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+description = "网信取证工具 HashTools GUI"
+license = "MIT"
+
+# 产物为 HashToolsGUI.exe，与命令行版 HashTools.exe 并存。
+[[bin]]
+name = "HashToolsGUI"
+path = "src/main.rs"
+
+[dependencies]
+# 复用核心库：算法、流式读取、错误类型
+hashtools = { path = ".." }
+# 立即模式 GUI 框架，纯 Rust，无系统级运行时依赖
+eframe = "0.38"
+# 原生文件选择对话框
+rfd = "0.18"
+# 十六进制编码（界面展示用）
+hex = "0.4"
